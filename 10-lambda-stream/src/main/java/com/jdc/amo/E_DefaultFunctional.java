@@ -16,9 +16,6 @@ public class E_DefaultFunctional {
     //use(x -> System.out.println("Use consumer : " + x));
     useSupplier();
   }
-  /*static void use(Consumer<Integer> c) {
-    
-  }*/
   
   static void useSupplier() {
     Supplier<Integer> s1 = () -> 30;
