@@ -1,7 +1,5 @@
 package com.jdc.amo;
 
-
-import java.util.Random;
 import java.util.function.BiConsumer;
 import java.util.function.BiFunction;
 import java.util.function.BiPredicate;
@@ -28,11 +26,11 @@ public class E_DefaultFunctional {
     
   }
   
-  static void usePredicate() {
+  static void usePredicate(int value) {
     Predicate<Integer> p1 = a -> a > 0;
     Predicate<Integer> p2 = a -> a < 10;
     Predicate<Integer> p3 = p1.and(p2);
-    System.out.println("Value is greater than p3.test(value));
+    System.out.println("Value is greater than 0 and/or less than 10 :: " + p3.test(value));
     
     BiPredicate<Integer, Integer> bp = (a,b) -> a%b == 0;
     System.out.println(bp.test(10, 20));
@@ -46,10 +44,10 @@ public class E_DefaultFunctional {
     System.out.println(b.apply("binary", "operator"));
   }
   
-  static void useFuncton(String value) {
-    Function<String, Integer> f = x -> x + 3;
+  static void useFuncton(int value) {
+    Function<Integer, Integer> f = x -> x + 3;
     Function<Integer, Integer> f1 = x -> x * x;
-    Function<String, Integer> combine = f.andThen(f1);
+    Function<Integer, Integer> combine = f.andThen(f1);
     System.out.println("Use AndThen :: " + combine.apply(value));
     
     Function<String, Integer> r = Integer :: parseInt;
@@ -60,13 +58,13 @@ public class E_DefaultFunctional {
     System.out.println(b.apply(20, 30));
   }
   static void useConsumer(int a, int b) {
-  Consumer<Integer> c1 = x-> System.out.println("Use consumer ::: "+ x); 
-  //Consumer<Integer> c2 = y -> c1.accept(y + 11);
-  Consumer<Integer> c2 = y -> c1.andThen(c1);
-  c2.accept(30);
+  Consumer<Integer> c1 = x-> System.out.println("Divided by 2 :: "+ (x%2)); 
+  Consumer<Integer> c2 = y -> System.out.println("y is greater than 10 :: " + (y < 10));
+  Consumer<Integer> combine = c1.andThen(c2);
+  combine.accept(a);
   
 
-  c1.accept(a);
+  //c1.accept(a);
   //c1.andThen(c2);
   
   

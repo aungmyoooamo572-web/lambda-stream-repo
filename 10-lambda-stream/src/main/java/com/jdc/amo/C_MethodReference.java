@@ -9,15 +9,16 @@ public class C_MethodReference {
 	public static void main(String[] args) {
 		withLambda();
 		System.out.println();
-		useMethodReference();
+//		useMethodReference();
 	}
 	
-	static void useMethodReference() {
+	 void useMethodReference() {
 		FunctionalOne one = FunctionalReference :: useStatic;
-		one.withoutReturn("one reference");
+		one.withoutReturn("one ref");
 	
-	FunctionalReference ref = new FunctionalReference();
-	FunctionalTwo two = ref :: useInstance;
+//	FunctionalReference ref = new FunctionalReference("20");
+	FunctionalTwo two = new FunctionalReference("20") :: useInstance;
+	System.out.println(two.withReturn("two ref"));
 	
 	FunctionalThree three = FunctionalReference :: new;
 	three.withoutReturn("30");
@@ -31,13 +32,12 @@ public class C_MethodReference {
 		f1.withoutReturn("FunctionalOne");
 		
 		FunctionalTwo f2 = s -> s + " Two.";
-		f2.withReturn("Functional");
+		f2.withReturn(f2.withReturn("Functional"));
 		
-		FunctionalThree f3 = (s) -> System.out.println("Functional three");
+		FunctionalThree f3 = s -> System.out.println("Functional three");
 		f3.withoutReturn("30");
 	}
-	
-@FunctionalInterface
+}
 interface FunctionalOne {
 	void withoutReturn(String message);
 }
@@ -52,8 +52,13 @@ interface FunctionalThree {
 	void withoutReturn(String mess);
 }
 
+@FunctionalInterface
+interface FunctionalFour {
+	void withoutReturn();
+}
+
 class FunctionalReference {
-	public FunctionalReference() {
+	public FunctionalReference(String a) {
 		System.out.println("Using Constructor");
 	}
 	

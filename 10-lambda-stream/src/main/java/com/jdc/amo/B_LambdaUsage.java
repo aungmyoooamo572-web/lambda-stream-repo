@@ -8,11 +8,8 @@ public class B_LambdaUsage {
 
 
 static void withLambda() {
-	Producer producer = () -> {
-		return 30;
-	};
-	int a = producer.Produce();
-	System.out.println(a);
+	Producer p = () -> 30;
+	System.out.println(p.Produce());
 	
 	Consumer consumer =  a -> System.out.println("Consumer :::" + a);
 	consumer.set("test");
@@ -22,11 +19,11 @@ static void withoutLambda() {
 	Producer p = new Producer() {
 		
 		@Override
-		public int produce() {
+		public int Produce() {
 			return 30;
 		}
 	};
-	
+	System.out.println(p.Produce());
 }
 
 @FunctionalInterface
