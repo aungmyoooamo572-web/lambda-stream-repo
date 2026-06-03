@@ -14,8 +14,8 @@ public class C_Stream_Intermediate {
 //		useFilter();
 //		useMap();
 //		useFlatMap();
-//		useMapMulti();
-		usePeek();
+		useMapMulti();
+//		usePeek();
 	}
 
 	static void usePeek() {
@@ -27,7 +27,8 @@ public class C_Stream_Intermediate {
 	static void useSpecificStreams() {
 		Stream.of(2, 3, 4).mapToInt(null);
 	}
-	static void useFlatMap() {
+	
+	static void useFlatMap4() {
 		List<List<Integer>> list = List.of(
 				List.of(2,3),
 				List.of(4,5),
@@ -44,7 +45,7 @@ public class C_Stream_Intermediate {
 	static void useMapMulti() {
 		List<String> list = List.of("A, B, C", "A, b", "D, E");
 		var flats = list.stream()
-				.flatMap( m -> Arrays.stream(m.split(m.split(",")))
+				.flatMap( m -> Arrays.stream(m.split(",")))
 				.toList();
 		System.out.println("Use FlatMap :: " + flats);
 		
@@ -55,6 +56,22 @@ public class C_Stream_Intermediate {
 		}).toList();
 		System.out.println("Use MapMulti :: " + multi);
 	}
+	
+	static void useFlatMap() {
+		List<List<Integer>> list = List.of(
+				List.of(2,3),
+				List.of(4,5),
+				List.of(1,2)
+				);
+		
+		var list1 = list.stream()
+				.flatMap(f -> f.stream())
+				.collect(Collectors.toList());
+		
+		System.out.println(list);
+		System.out.println(list1);
+	}
+	
 	static void useMap() {
 		var stream = Stream.of("4", "3", "5", "2", "1");
 //		stream.map(e -> Integer.parseInt(e)).forEach(System.out:: println);
